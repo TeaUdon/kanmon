@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重なる時間。｜関門 時のあわい</title><link rel="stylesheet" href="collage.css"><link rel="stylesheet" href="design-review.css"><link rel="stylesheet" href="question-navigation.css"><link rel="stylesheet" href="../custom.css"></head>
+<body class="choosing-question">
+<header class="masthead"><a href="#" id="brand">01 地図へ戻る ↑</a><div class="edition"><span>02 / OVERLAPPING TIME</span><select id="collage-language" aria-label="言語"><option value="ja">日本語</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ko">한국어</option></select></div></header>
+<main>
+<section class="exhibit" aria-label="時代を重ねたコラージュ">
+ <div id="question-dock" hidden><div id="question-dock-questions"></div><div id="question-actions"></div></div>
+ <div class="heading"><p class="eyebrow">OVERLAPPING TIME — 関門海峡</p><h1>重なる<br><span>時間。</span></h1><p class="intro">渡ってきたもの。<br>ここに、残るもの。</p><div id="question-choice" class="question-choice" role="group" aria-label="気になる問いを選ぶ">
+<button data-question="cross"><span>01 / 渡る</span><strong>この海を渡ったのは、人だけだったのだろうか。</strong><span aria-hidden="true">↗</span></button>
+<button data-question="remain"><span>02 / 残る</span><strong>時代が過ぎても、何がここに残るのだろう。</strong><span aria-hidden="true">↗</span></button></div></div>
+ <nav class="theme-nav" aria-label="探索の視点"><button data-theme="cross" aria-pressed="false"><small>01</small> 渡る <span>↗</span></button><button data-theme="remain" aria-pressed="false"><small>02</small> 残る <span>↗</span></button><button id="reset">問いの選択に戻る <span>↺</span></button></nav>
+ <div id="exploration-guide" hidden><p id="current-question"></p><button id="open-theme" aria-expanded="false" aria-controls="element-panel">テーマの解説 ↗</button></div>
+ <div class="poster" id="poster">
+  <svg id="collage" viewBox="0 0 1280 790" role="group" aria-label="船、砲台、港の建築、トンネル、橋と記憶を選んで探索する">
+   <defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V12" stroke="#7797ed" stroke-width="1"/></pattern><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#637be3"/></pattern></defs>
+   <g id="paper" aria-hidden="true"></g><g id="connections" aria-hidden="true" pointer-events="none"></g><g id="subjects"></g>
+  </svg>
+  <div id="hover-note" hidden aria-hidden="true"><small></small><strong></strong><p></p><span>選んで、時間のつながりへ ↗</span></div>
+ </div>
+ <div class="poster-footer"><p><span class="dot"></span><span class="desktop-instruction">図形に触れる。選ぶと、つながる。</span><span class="touch-instruction">図形をタップして、つながりをひらく。</span></p><span>異なる時代を重ねた概念表現です。</span></div>
+</section>
+<section id="reading" class="reading" aria-labelledby="reading-title">
+ <div class="reading-head"><span class="section-number" id="section-number">↗</span><p id="reading-kicker">ふたつの視点</p><h2 id="reading-title">海峡の、その先へ。</h2><p id="reading-intro">船の向こうに橋を、出来事の向こうに今を。<br>気になる図形から、時間のつながりをたどります。</p><button class="question-return" data-question-return>問いの選択に戻る ↑</button></div>
+ <div id="related"><div class="invitation"><span>渡る / 残る</span><p>ひとつの海峡を、<br>いくつもの時間から。</p><span>上の図形、またはテーマを選んでください。</span></div></div>
+</section>
+<div id="selection-status" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<footer class="credits"><b>関門｜時のあわい</b><p>異なる時代を重ねた概念表現です。<br>配置・縮尺は演出上のもので、同時代の実景や正確な位置を示しません。</p><span>EXHIBITION / 02</span></footer>
+<button id="read-selection" hidden>つながりを見る <span>↓</span></button>
+
+<aside id="element-panel" hidden role="region" aria-labelledby="element-title"><nav class="reading-tabs" aria-label="説明の切り替え"><button id="panel-theme" aria-pressed="false">テーマの解説</button><button id="panel-element" aria-pressed="false" disabled>選択した要素</button></nav><header><div id="element-copy" aria-live="polite" aria-atomic="true"><p id="element-era"></p><h2 id="element-title" tabindex="-1"></h2></div><button id="element-close" aria-label="解説を閉じる">×</button></header><div class="element-body" tabindex="0"><p id="element-description"></p><div id="theme-reading" hidden></div></div><footer><button id="element-map">地図で見る ↗</button></footer></aside>
+<script src="../art-catalog.js"></script><script src="../art-assets.js"></script><script src="../scene-catalog.js"></script><script src="../scene-ui-catalog.js"></script><script src="../scene-state.js"></script><script src="../art-runtime.js"></script><script src="art-source.js"></script><script src="history-source.js"></script><script src="../labels.js"></script><script src="collage.js"></script><script src="question-navigation-i18n.js"></script><script src="embed.js"></script>
+<script src="scroll-morph.js"></script><script src="../scene-runtime.js"></script><script src="../scene-ui-runtime.js"></script></body></html>

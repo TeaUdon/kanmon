@@ -1,0 +1,24 @@
+/* Question navigation occupies its own space; SVG coordinates remain intact. */
+#question-dock{position:relative;z-index:6;padding:22px 4% 14px;background:var(--paper);border-bottom:1px solid var(--rule)}
+#question-dock .question-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;margin:0}
+#question-dock .question-choice button{padding:10px 27px 12px 12px;min-height:90px;transition:color .18s,border-color .18s;background:var(--paper);border-top:2px solid var(--rule)}
+#question-dock .question-choice strong{font-size:clamp(16px,1.45vw,20px);line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
+#question-dock .question-choice button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:linear-gradient(90deg,#e8ff594d,transparent)}
+#question-dock .question-choice button[aria-pressed=true]>span:first-child{font-weight:700}
+#question-dock .question-choice button:hover,#question-dock .question-choice button:focus-visible{border-color:var(--blue)}
+#question-actions #exploration-guide{position:static;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px 24px;width:auto;margin-top:2px}
+#question-actions #current-question{display:none}
+#question-actions #reset{font:13px/1.5 var(--sans);background:none;border:0;border-bottom:1px solid var(--rule);min-height:44px;padding:5px 0;color:var(--ink)}
+body:not(.choosing-question) .heading{top:calc(var(--question-dock-height,170px) + 30px)}
+body:not(.choosing-question) .poster{padding-top:0}
+.question-choice button{min-height:44px}
+@media(max-width:700px){
+ #question-dock{padding:16px 20px 10px}
+ #question-dock .question-choice{grid-template-columns:1fr;gap:7px}
+ #question-dock .question-choice button{min-height:70px;padding:8px 24px 9px 10px}
+ #question-dock .question-choice strong{font-size:16px;line-height:1.65}
+ #question-actions #exploration-guide{justify-content:space-between;gap:8px;margin-top:7px}
+ body:not(.choosing-question) .heading{top:calc(var(--question-dock-height,220px) + 26px)}
+ body:not(.choosing-question) .poster{padding-top:126px}
+}
+@media(prefers-reduced-motion:reduce){#question-dock .question-choice button{transition:none}}

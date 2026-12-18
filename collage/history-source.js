@@ -1,0 +1,10 @@
+// Normalized coordinates share the SVG viewBox. Replace artwork without changing UI.
+const place=(id,title,x,y,description)=>({id,title,x,y,description});
+const eras=[
+ {id:'heian',label:'1185',period:'平安',year:'1185',title:'平安 · 壇ノ浦',description:'源平の物語が交差する、海の舞台へ。',places:[place('dannoura','壇ノ浦',68,31,'源平合戦の終幕を伝える海域。海峡に残る物語をたどります。'),place('akama','赤間神宮ゆかりの史跡',56,35,'安徳天皇をしのぶ、後世の赤間神宮へつながる記憶の場所。')],environment:'boats'},
+ {id:'edo',label:'江戸',period:'剣と城下町',year:'1603–1867',title:'江戸 · 海と城下町',description:'舟が行き交う海峡と、城下町の時間。',places:[place('ganryu','巌流島',30,65,'武蔵と小次郎の決闘伝承で知られる、海峡に浮かぶ小さな島。'),place('chofu','城下町長府',79,19,'毛利氏の城下町として歩んだ長府。町並みの物語をたどります。')],environment:'merchant'},
+ {id:'bakumatsu',label:'幕末',period:'海峡の転換点',year:'1853–1867',title:'幕末 · 揺れる海峡',description:'砲台と寺院に刻まれた、変革の気配。',places:[place('kozanji','功山寺',77,17,'幕末の歴史の転換点と結びつく、長府の寺院。'),place('maeda','前田台場',69,29,'海峡を見渡す砲台跡。幕末の緊張を想像する場所。'),place('battery','壇ノ浦砲台',55,40,'海峡防衛をめぐる歴史を伝える、砲台の候補地点。')],environment:'battery'},
+ {id:'meiji',label:'明治',period:'世界への玄関',year:'1868–1912',title:'明治 · 開かれる港',description:'対岸と世界をつなぐ、港町の新しい風景。',places:[place('shunpanro','春帆楼',58,33,'日清講和会議の舞台として知られる場所。近代の海峡をたどります。'),place('consulate','旧下関英国領事館',44,44,'1906年（明治39年）に建てられた領事館。港町・下関と海外との交流を伝えています。'),place('customs','旧門司税関',75,68,'門司港の貿易の記憶を伝える建物。ここでは明治末の港の景観として配置。')],environment:'rail'},
+ {id:'showa',label:'昭和',period:'海の下でつながる',year:'1926–1989',title:'昭和 · 海峡をくぐる',description:'海の下を歩き、二つの岸がひとつになる。',places:[place('tunnel','関門トンネル人道',67,35,'下関と門司を海底で結ぶ人道。歩いて渡る海峡の体験へ。')],environment:'tunnel'},
+ {id:'modern',label:'現代',period:'今日の海峡',year:'TODAY',title:'現代 · 海峡の日常',description:'市場、文化、橋。今も続く海峡の暮らし。',places:[place('market','唐戸市場',46,43,'海の幸と港町のにぎわいに出会う、現在の海峡の風景。'),place('aquarium','海響館',33,47,'海の生きものを通して、海峡の自然に触れる場所。'),place('bridge','関門橋',74,38,'二つの岸をつなぐ、海峡のランドマーク。'),place('museum','下関市立歴史博物館',79,17,'下関の歴史を深く知るための、もうひとつの入口。'),place('ganryu-memory','巌流島 · 決闘の記憶',30,65,'武蔵と小次郎の決闘の舞台として知られる島。現在は二人の像や記念碑が設けられ、その物語が語り継がれています。'),place('dannoura-memory','壇ノ浦 · 古戦場の記憶',68,31,'壇ノ浦の海を望むみもすそ川公園には、源義経と平知盛の像や安徳帝御入水之処碑があり、合戦の記憶を今に伝えています。地図では1185年の壇ノ浦と同じ位置に示しています。')],environment:'bridge'}
+];
