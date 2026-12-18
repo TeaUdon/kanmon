@@ -1,0 +1,20 @@
+/* Final map dimensions are independent of all intro states. */
+.unified .map{transform:none;animation:none;transition:none}.unified #geography{transform:none;animation:none;transition:none}
+#land-terrain{isolation:isolate}#land-terrain .terrain-band{stroke:#f5f6f7;stroke-width:.65;stroke-opacity:.6}
+#intro-contour,#intro-sea-cover{display:none;pointer-events:none}
+#intro-skip{position:fixed;top:83px;right:24px;z-index:100;border:1px solid #2447df;background:#f5f6f9;color:#2346df;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}#intro-skip[hidden]{display:none}#intro-skip:focus-visible{outline:2px solid #2447df;outline-offset:3px}
+.site-header h1{position:relative}
+.intro-running #intro-contour{display:block;animation:trace-exit .16s 1.64s both}.intro-running #intro-contour path{stroke-dasharray:1;stroke-dashoffset:1;animation:coast-draw .54s .695s cubic-bezier(.3,.1,.3,1) both}.intro-running #intro-contour path+path{animation-delay:.76s}
+.intro-running .terrain-unified{animation:terrain-unfold .65s .947s cubic-bezier(.2,.65,.3,1) both}
+.intro-running #intro-sea-cover{display:block;animation:sea-open .28s 1.32s both}.intro-running #local-textures,.intro-running #gradient-local,.intro-running .scene-era.active,.intro-running .era-caption,.intro-running #layers{animation:content-enter .22s 1.58s both}
+@keyframes coast-draw{to{stroke-dashoffset:0}}@keyframes terrain-unfold{from{clip-path:polygon(0 62%,100% 14%,100% 14%,0 62%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}@keyframes sea-open{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}@keyframes content-enter{from{opacity:0}to{opacity:1}}@keyframes trace-exit{to{opacity:0}}@keyframes brand-reveal{from{opacity:.3}to{opacity:1}}@keyframes header-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:600px){#intro-skip{top:70px;right:12px;font-size:11px;padding:7px 9px}}@media(prefers-reduced-motion:reduce){.intro-running *, .intro-running *:after{animation:none!important}#intro-skip,#intro-contour,#intro-sea-cover{display:none!important}}
+
+/* Three stages reserve all final layout space from the first paint. */
+#intro-opening{position:fixed;inset:0;z-index:90;background:#f3f4f5;visibility:hidden;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}.intro-opening-title{font:400 clamp(58px,9vw,100px)/1.1 var(--font-display,'Yu Mincho',serif);color:#14232c;letter-spacing:.02em}#intro-opening svg{width:200px;height:8px;overflow:visible}#intro-opening path{fill:none;stroke:#2346df;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
+.intro-running #intro-opening{visibility:visible;animation:opening-handoff .25s .6s both}.intro-running .intro-opening-title{animation:brand-reveal .3s both}.intro-running #intro-opening path{animation:coast-draw .6s both}
+.intro-running .site-header{animation:interface-enter .35s 1.65s both}.intro-running .edge{animation:interface-enter .3s 1.9s both}.intro-running .edge-story{animation-delay:2.02s}.intro-running .time-control{animation:interface-enter .35s 2.1s both}.intro-running .map-foot{animation:content-enter .3s 1.9s both}
+@keyframes opening-handoff{from{opacity:1}to{opacity:0;visibility:hidden}}@keyframes map-stage-visible{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}@keyframes interface-enter{from{opacity:0;visibility:hidden;translate:none}to{opacity:1;visibility:visible;translate:none}}
+@media(prefers-reduced-motion:reduce){#intro-opening{visibility:hidden!important;opacity:0!important}.intro-running .map,.intro-running .site-header,.intro-running .edge,.intro-running .time-control,.intro-running .map-foot{opacity:1!important;visibility:visible!important;translate:none!important}}
+
+/* No intro state changes the map containing block or document overflow. The fixed opening layer alone covers the stable map. */

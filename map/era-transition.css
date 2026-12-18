@@ -1,0 +1,6 @@
+/* Distances apply to individual era content, never map or geographic containers. */
+.era-digit{display:inline-block!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit}
+.unified #timeline:after{transition:left 850ms cubic-bezier(.2,.7,.2,1)}
+.scene-era:not(.active) .motion{opacity:0;transform:translate(calc(var(--direction,1)*-7px),-3px);transition:opacity 220ms ease,transform 250ms ease}
+.scene-era.active .motion{transition:opacity 480ms ease var(--enter),transform 560ms cubic-bezier(.2,.7,.2,1) var(--enter)}
+@media(prefers-reduced-motion:reduce){.unified #timeline:after,.scene-era .motion{transition:none!important}}
